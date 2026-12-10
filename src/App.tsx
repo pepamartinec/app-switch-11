@@ -1,34 +1,18 @@
-import { useQuery } from '@tanstack/react-query';
-
-import { fetchJson } from './lib/api.ts';
-
-type Health = { ok: boolean; mode: string };
-
 export function App() {
-  const health = useQuery({
-    queryKey: ['health'],
-    queryFn: ({ signal }) => fetchJson<Health>('/api/health', { signal }),
-  });
-
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col items-center justify-center p-8">
-      <div className="w-full rounded-2xl border border-slate-200 bg-white p-8 shadow-xs">
-        <h1 className="text-3xl font-semibold text-kbc-text">Keboola data app</h1>
-        <p className="mt-2 text-slate-600">
-          React + Vite + Tailwind + Express template. Replace this component with your dashboard.
-        </p>
-        <div className="mt-6 rounded-lg bg-kbc-bg-alt p-4 text-sm">
-          <span className="font-medium text-slate-700">API health:</span>{' '}
-          {health.error ? (
-            <span className="text-rose-600">{health.error.message}</span>
-          ) : health.data ? (
-            <span className="text-emerald-700">ok ({health.data.mode})</span>
-          ) : (
-            <span className="text-slate-500">loading…</span>
-          )}
-        </div>
+    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50 p-8">
+      <div className="pointer-events-none absolute -top-32 -left-32 h-96 w-96 rounded-full bg-blue-200/40 blur-3xl" />
+      <div className="pointer-events-none absolute -right-32 -bottom-32 h-96 w-96 rounded-full bg-indigo-200/40 blur-3xl" />
+
+      <div className="relative text-center">
+        <p className="mb-4 text-sm font-medium tracking-[0.3em] text-blue-600 uppercase">Welcome</p>
+        <h1 className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 bg-clip-text text-6xl font-bold tracking-tight text-transparent sm:text-8xl">
+          Hello, World!
+        </h1>
+        <p className="mt-6 text-lg text-slate-500">Your first Keboola data app is up and running.</p>
       </div>
-      <footer className="mt-8 flex items-center justify-center gap-2 text-xs text-slate-400 opacity-80 transition-opacity hover:opacity-100">
+
+      <footer className="absolute bottom-6 flex items-center justify-center gap-2 text-xs text-slate-400 opacity-80 transition-opacity hover:opacity-100">
         <span>Powered by</span>
         <img src="/keboola-logo.svg" alt="Keboola" className="h-4 w-auto" />
       </footer>
